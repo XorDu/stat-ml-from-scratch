@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>stat-ml-from-scratch | Interactive Playground</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">stat-ml-from-scratch</span>
+      <span class="brand-sub">Pure Python + NumPy Statistical ML &amp; Flask API</span>
+    </div>
+    <button id="themeToggle" class="btn-secondary" type="button">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="panel controls">
+      <h2>Experiment Configuration</h2>
+      <div class="field">
+        <label for="taskSelect">Task &amp; Preset</label>
+        <select id="taskSelect">
+          <option value="regression_linear">Regression: Linear Trend (OLS / GD)</option>
+          <option value="classification_blobs">Classification: Binary Blobs</option>
+          <option value="classification_xor">Classification: Non-Linear XOR (CART)</option>
+          <option value="clustering_blobs">Clustering: 3 Gaussian Clusters (KMeans)</option>
+        </select>
+      </div>
+
+      <div class="field" id="modelField">
+        <label for="modelSelect">Algorithm</label>
+        <select id="modelSelect">
+          <option value="ols">LinearRegression (OLS)</option>
+          <option value="gd">LinearRegression (Gradient Descent)</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="runBtn" class="btn-primary" type="button">Fit &amp; Evaluate</button>
+      </div>
+
+      <div id="statusBox" class="status-box">Ready. Select a preset and click Fit &amp; Evaluate.</div>
+
+      <h3>Metrics</h3>
+      <dl id="metricsList" class="metrics-grid"></dl>
+    </section>
+
+    <section class="panel visual">
+      <div class="visual-header">
+        <h2 id="chartTitle">2D Projection &amp; Decision / Fit Visualization</h2>
+        <span id="endpointBadge" class="badge">POST /api/v1/regression/fit-predict</span>
+      </div>
+      <svg id="scatterSvg" viewBox="0 0 640 360" role="img" aria-label="Scatter plot"></svg>
+
+      <div id="lossContainer" class="loss-section hidden">
+        <h3>Optimization Loss History</h3>
+        <svg id="lossSvg" viewBox="0 0 640 160" role="img" aria-label="Loss history"></svg>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
